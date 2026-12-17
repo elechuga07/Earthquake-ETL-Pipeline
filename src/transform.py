@@ -10,6 +10,7 @@ def transform_earthquake_data(earthquakes):
         coordinates = geometry["coordinates"]
         magnitude = properties["mag"]
         place = properties["place"]
+        earthquake_time = properties["time"]
 
         longitude = coordinates[0]
         latitude = coordinates[1]
@@ -21,7 +22,8 @@ def transform_earthquake_data(earthquakes):
             "place": place,
             "longitude": longitude,
             "latitude": latitude,
-            "depth": depth
+            "depth": depth,
+            "time": earthquake_time
         }
 
         transformed_data.append(earthquake_record)
